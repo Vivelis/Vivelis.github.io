@@ -29,6 +29,23 @@ const socialImage = computed(() => {
   return path ? `${publicConfig.siteUrl}${path}` : undefined;
 });
 
+const projectJsonLd = computed(() =>
+  project.value
+    ? serializeJsonLd(
+        buildProjectJsonLd({
+          project: project.value,
+          locale: currentLocale.value,
+          siteUrl: String(publicConfig.siteUrl),
+          pagePath: localePath(`/projects/${project.value.slug}`),
+        }),
+      )
+    : "",
+);
+
+useHead({
+  script: [{ type: "application/ld+json", innerHTML: projectJsonLd }],
+});
+
 useSeoMeta({
   title: pageTitle,
   description: metaDescription,

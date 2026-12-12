@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from "@tailwindcss/vite";
+import { buildPersonJsonLd, serializeJsonLd } from "./utils/structured-data";
 
 const siteUrl = import.meta.env.NUXT_PUBLIC_SITE_URL;
 const uptimeKumaUrl = import.meta.env.NUXT_PUBLIC_UPTIME_KUMA_URL;
@@ -49,10 +50,10 @@ export default defineNuxtConfig({
         { name: "apple-mobile-web-app-capable", content: "yes" },
         { property: "og:type", content: "website" },
         { property: "og:site_name", content: "Macéo Jalbert - Portfolio" },
-        { property: "og:image", content: `${siteUrl}/logo.svg` },
+        { property: "og:image", content: `${siteUrl}/og-image.png` },
         { property: "og:image:alt", content: "Macéo Jalbert portfolio" },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:image", content: `${siteUrl}/logo.svg` },
+        { name: "twitter:image", content: `${siteUrl}/og-image.png` },
         { name: "twitter:image:alt", content: "Macéo Jalbert portfolio" },
       ],
       link: [
@@ -64,24 +65,7 @@ export default defineNuxtConfig({
       script: [
         {
           type: "application/ld+json",
-          innerHTML: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: "Macéo Jalbert",
-            url: siteUrl,
-            jobTitle: "Developer / Student in Computer Science",
-            description:
-              "Étudiant en informatique et développeur passionné par la création de projets web innovants, les technologies modernes et les solutions créatives.",
-            knowsAbout: [
-              "Web development",
-              "JavaScript",
-              "Nuxt",
-              "Vue",
-              "Computer science",
-              "Technology",
-              "UX and product design",
-            ],
-          }),
+          innerHTML: serializeJsonLd(buildPersonJsonLd(siteUrl)),
         },
       ],
     },
