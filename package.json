@@ -29,5 +29,13 @@
   "devDependencies": {
     "@nuxtjs/i18n": "^10.8.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@vercel/analytics": {
+      "vue-router": "$vue-router"
+    },
+    "@vercel/speed-insights": {
+      "vue-router": "$vue-router"
+    }
   }
 }
