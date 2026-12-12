@@ -1,13 +1,26 @@
 {
     "id": "gravity-fight",
+    "slug": "gravity-fight",
     "image": "/projects/gravity-fight.svg",
     "link": "https://github.com/AntoninLaudon/GravityFight",
     "en": {
         "title": "GravityFight",
-        "description": "A dynamic 2D fighting game centered around gravity manipulation and arena physics."
+        "description": "A dynamic 2D fighting game centered around gravity manipulation and arena physics.",
+        "longDescription": [
+            "GravityFight is a dynamic 2D fighting game centered around gravity manipulation and arena physics. Instead of simply trading blows, players use the gravity of the arena to their advantage.",
+            "It is developed with the Godot engine and written in GDScript, in collaboration with Antonin Laudon. The repository is hosted on GitHub."
+        ]
     },
     "fr": {
         "title": "GravityFight",
-        "description": "Un jeu de combat 2D dynamique axé sur la manipulation de la gravité et la physique d'arène."
-    }
+        "description": "Un jeu de combat 2D dynamique axé sur la manipulation de la gravité et la physique d'arène.",
+        "longDescription": [
+            "GravityFight est un jeu de combat 2D dynamique axé sur la manipulation de la gravité et la physique d'arène. Plutôt que de simplement échanger des coups, les joueurs utilisent la gravité de l'arène à leur avantage.",
+            "Il est développé avec le moteur Godot et écrit en GDScript, en collaboration avec Antonin Laudon. Le dépôt est hébergé sur GitHub."
+        ]
+    },
+    "stack": [
+        "Godot",
+        "GDScript"
+    ]
 }

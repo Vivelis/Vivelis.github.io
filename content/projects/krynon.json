@@ -1,5 +1,6 @@
 {
     "id": "krynon",
+    "slug": "krynon",
     "order": 1,
     "image": "/projects/krynon/home-page.png",
     "images": [
@@ -10,10 +11,22 @@
     "demo": "https://krynon.vivelis.eu",
     "en": {
         "title": "Krynon",
-        "description": "Krynon ranks objects by the features you value most — price, taste, repairability, and more. Born from the Greek krinein (to sort, decide), it's your ultimate analytical tool to find exactly what you need."
+        "description": "Krynon ranks objects by the features you value most — price, taste, repairability, and more. Born from the Greek krinein (to sort, decide), it's your ultimate analytical tool to find exactly what you need.",
+        "longDescription": [
+            "Krynon ranks objects by the features you value most, such as price, taste or repairability. Its name comes from the Greek krinein, meaning to sort or decide, and it is meant to be an analytical tool to find exactly what you need.",
+            "The project is developed in Rust and ships with a Docker setup for deployment, within the Holobion organization. A live demo and the source code are available online."
+        ]
     },
     "fr": {
         "title": "Krynon",
-        "description": "Krynon classe des objets selon les critères qui comptent pour vous — prix, goût, réparabilité, et plus encore. Né du grec krinein (trier, décider), c'est votre outil d'analyse ultime pour trouver exactement ce dont vous avez besoin."
-    }
+        "description": "Krynon classe des objets selon les critères qui comptent pour vous — prix, goût, réparabilité, et plus encore. Né du grec krinein (trier, décider), c'est votre outil d'analyse ultime pour trouver exactement ce dont vous avez besoin.",
+        "longDescription": [
+            "Krynon classe des objets selon les critères qui comptent le plus pour vous, comme le prix, le goût ou la réparabilité. Son nom vient du grec krinein, qui signifie trier ou décider, et il se veut un outil d'analyse pour trouver exactement ce dont vous avez besoin.",
+            "Le projet est développé en Rust et fournit une configuration Docker pour le déploiement, au sein de l'organisation Holobion. Une démo en ligne et le code source sont disponibles."
+        ]
+    },
+    "stack": [
+        "Rust",
+        "Docker"
+    ]
 }

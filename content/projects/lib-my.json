@@ -1,13 +1,26 @@
 {
     "id": "lib-my",
+    "slug": "lib-my",
     "image": "/projects/lib-my.svg",
     "link": "https://github.com/Vivelis/libmy",
     "en": {
         "title": "Lib My",
-        "description": "A big part of the C standard library, written by me for use in Epitech projects."
+        "description": "A big part of the C standard library, written by me for use in Epitech projects.",
+        "longDescription": [
+            "Lib My is a large part of the C standard library, rewritten from scratch for use in Epitech projects, where the standard library is often restricted. It is meant to be reused from one C project to the next.",
+            "It is written in C and built with a Makefile, and it is reused as a building block by my other C projects, such as StarterC."
+        ]
     },
     "fr": {
         "title": "Lib My",
-        "description": "Une grande partie de la bibliothèque standard du C, écrite par moi pour être utilisée dans les projets Epitech."
-    }
+        "description": "Une grande partie de la bibliothèque standard du C, écrite par moi pour être utilisée dans les projets Epitech.",
+        "longDescription": [
+            "Lib My est une grande partie de la bibliothèque standard du C, réécrite de zéro pour être utilisée dans les projets Epitech, où la bibliothèque standard est souvent restreinte. Elle est pensée pour être réutilisée d'un projet C à l'autre.",
+            "Elle est écrite en C et compilée avec un Makefile, et elle sert de brique de base à mes autres projets en C, comme StarterC."
+        ]
+    },
+    "stack": [
+        "C",
+        "Makefile"
+    ]
 }

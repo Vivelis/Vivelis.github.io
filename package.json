@@ -7,7 +7,10 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts"
   },
   "dependencies": {
     "@iconify/vue": "^5.0.1",
@@ -24,6 +27,7 @@
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
-    "@nuxtjs/i18n": "^9.0.0-rc.2"
+    "@nuxtjs/i18n": "^9.0.0-rc.2",
+    "vitest": "^3.2.7"
   }
 }

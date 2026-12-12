@@ -1,5 +1,6 @@
 {
     "id": "junqo",
+    "slug": "junqo",
     "order": 2,
     "image": "/projects/junqo/home-page.png",
     "images": [
@@ -11,10 +12,24 @@
     "demo": "https://junqo.vivelis.eu",
     "en": {
         "title": "Junqo",
-        "description": "Junqo is a multi-platform solution designed to help young people find internships and work-study programs."
+        "description": "Junqo is a multi-platform solution designed to help young people find internships and work-study programs.",
+        "longDescription": [
+            "Junqo is a multi-platform solution designed to help young people find internships and work-study programs. It brings students and recruiters together on a single platform, with a swipe-based job discovery experience and recruitment statistics.",
+            "The repository contains both the backend and the frontend: a NestJS backend written in TypeScript, and a Flutter application written in Dart that targets web and mobile. A live demo is available online."
+        ]
     },
     "fr": {
         "title": "Junqo",
-        "description": "Junqo est une solution multiplateforme conçue pour aider les jeunes à trouver des stages et des contrats en alternance."
-    }
+        "description": "Junqo est une solution multiplateforme conçue pour aider les jeunes à trouver des stages et des contrats en alternance.",
+        "longDescription": [
+            "Junqo est une solution multiplateforme conçue pour aider les jeunes à trouver des stages et des contrats en alternance. Elle rassemble étudiants et recruteurs sur une seule plateforme, avec une découverte d'offres par swipe et des statistiques de recrutement.",
+            "Le dépôt contient à la fois le backend et le frontend : un backend NestJS écrit en TypeScript, et une application Flutter écrite en Dart qui cible le web et le mobile. Une démo en ligne est disponible."
+        ]
+    },
+    "stack": [
+        "Flutter",
+        "Dart",
+        "NestJS",
+        "TypeScript"
+    ]
 }

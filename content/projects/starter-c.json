@@ -1,13 +1,27 @@
 {
     "id": "starter-c",
+    "slug": "starter-c",
     "image": "/projects/starter-c.svg",
     "link": "https://github.com/Vivelis/starter-c",
     "en": {
         "title": "StarterC",
-        "description": "An installation program to begin a new C Epitech project."
+        "description": "An installation program to begin a new C Epitech project.",
+        "longDescription": [
+            "StarterC is an installation program that bootstraps a new C project at Epitech. It sets up a starter pack that already contains Lib My, so a new project starts with a working structure instead of an empty folder.",
+            "It is written in C with a Makefile and a shell script, and removes the repetitive setup work at the beginning of each project."
+        ]
     },
     "fr": {
         "title": "StarterC",
-        "description": "Un programme d'installation pour démarrer un nouveau projet C chez Epitech."
-    }
+        "description": "Un programme d'installation pour démarrer un nouveau projet C chez Epitech.",
+        "longDescription": [
+            "StarterC est un programme d'installation qui initialise un nouveau projet C chez Epitech. Il met en place un starter pack contenant déjà Lib My, pour qu'un nouveau projet démarre avec une structure fonctionnelle plutôt qu'un dossier vide.",
+            "Il est écrit en C avec un Makefile et un script shell, et supprime le travail de mise en place répétitif au début de chaque projet."
+        ]
+    },
+    "stack": [
+        "C",
+        "Shell",
+        "Makefile"
+    ]
 }

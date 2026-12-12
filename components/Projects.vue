@@ -1,5 +1,6 @@
 <script setup>
 const { locale } = useI18n();
+const localePath = useLocalePath();
 
 const { data: projects } = await useAsyncData('projects', () =>
   queryCollection('projects').all()
@@ -140,7 +141,11 @@ onUnmounted(() => {
             <div class="flex flex-col h-full">
               <div class="flex-1 flex flex-col">
                 <div class="flex items-center justify-between mb-3">
-                  <h4 class="text-2xl font-bold text-heading">{{ project[locale].title }}</h4>
+                  <h4 class="text-2xl font-bold text-heading">
+                    <NuxtLink :to="localePath(`/projects/${project.slug}`)" class="hover:text-accent transition-colors duration-200">
+                      {{ project[locale].title }}
+                    </NuxtLink>
+                  </h4>
                   <span class="text-xs uppercase font-semibold px-2.5 py-1 rounded-full bg-accent/10 text-accent border border-accent/20">
                     Featured
                   </span>
@@ -225,14 +230,12 @@ onUnmounted(() => {
                 <a v-if="project.video" :href="project.video" target="_blank" rel="noopener noreferrer" class="btn btn-primary flex-1 py-3 text-base">
                   {{ $t('projects-component-video') }}
                 </a>
-                <a
-                  :href="project.link"
-                  :target="project.link?.startsWith('#') ? '_self' : '_blank'"
-                  :rel="project.link?.startsWith('#') ? undefined : 'noopener noreferrer'"
+                <NuxtLink
+                  :to="localePath(`/projects/${project.slug}`)"
                   :class="['btn btn-secondary py-3 text-base', (project.demo || project.video) ? 'flex-1' : 'w-full']"
                 >
                   {{ $t('technologies-component-link') }}
-                </a>
+                </NuxtLink>
               </div>
             </div>
           </div>
@@ -249,7 +252,11 @@ onUnmounted(() => {
             class="animate__animated animate__fadeInLeft animate__delay-3s card group">
             <div class="flex flex-col h-full">
               <div class="flex-1 flex flex-col">
-                <h4 class="text-xl font-semibold text-heading mb-3">{{ project[locale].title }}</h4>
+                <h4 class="text-xl font-semibold text-heading mb-3">
+                  <NuxtLink :to="localePath(`/projects/${project.slug}`)" class="hover:text-accent transition-colors duration-200">
+                    {{ project[locale].title }}
+                  </NuxtLink>
+                </h4>
                 <p class="text-secondary mb-4 leading-relaxed">{{ project[locale].description }}</p>
 
                 <!-- Preview: Image Carousel / Single Image / iframe fallback -->
@@ -328,14 +335,12 @@ onUnmounted(() => {
                 <a v-if="project.video" :href="project.video" target="_blank" rel="noopener noreferrer" class="btn btn-primary flex-1">
                   {{ $t('projects-component-video') }}
                 </a>
-                <a
-                  :href="project.link"
-                  :target="project.link?.startsWith('#') ? '_self' : '_blank'"
-                  :rel="project.link?.startsWith('#') ? undefined : 'noopener noreferrer'"
+                <NuxtLink
+                  :to="localePath(`/projects/${project.slug}`)"
                   :class="['btn btn-secondary', (project.demo || project.video) ? 'flex-1' : 'w-full']"
                 >
                   {{ $t('technologies-component-link') }}
-                </a>
+                </NuxtLink>
               </div>
             </div>
           </div>

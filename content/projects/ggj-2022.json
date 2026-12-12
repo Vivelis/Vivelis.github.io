@@ -1,13 +1,26 @@
 {
     "id": "ggj-2022",
+    "slug": "ggj-2022",
     "image": "/projects/ggj-2022.svg",
     "link": "https://github.com/Vivelis/Game-Jam-2022-epitech-Toulouse/blob/main/README.md",
     "en": {
         "title": "Global Game Jam 2022",
-        "description": "A small 2D game made for the Global Game Jam 2022."
+        "description": "A small 2D game made for the Global Game Jam 2022.",
+        "longDescription": [
+            "This small 2D game was built in a single weekend for the Global Game Jam 2022, at Epitech Toulouse. The jam format forces a tiny scope: one core idea, quick prototyping, and a playable result before the deadline.",
+            "It is made with Unity and C#. The complete source code is available on GitHub."
+        ]
     },
     "fr": {
         "title": "Global Game Jam 2022",
-        "description": "Un petit jeu 2D réalisé pour la Global Game Jam 2022."
-    }
+        "description": "Un petit jeu 2D réalisé pour la Global Game Jam 2022.",
+        "longDescription": [
+            "Ce petit jeu 2D a été réalisé en un seul week-end pour la Global Game Jam 2022, à Epitech Toulouse. Le format de la jam impose un périmètre minuscule : une idée centrale, du prototypage rapide et un résultat jouable avant la fin du temps imparti.",
+            "Il est développé avec Unity et C#. Le code source complet est disponible sur GitHub."
+        ]
+    },
+    "stack": [
+        "Unity",
+        "C#"
+    ]
 }

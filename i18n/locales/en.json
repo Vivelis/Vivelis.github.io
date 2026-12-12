@@ -13,6 +13,7 @@
     "technologies-component-link": "Learn more",
     "homelab-component-title": "My Homelab",
     "homelab-component-description": "I run a self-hosted infrastructure on bare-metal servers at home. It hosts personal projects, development environments, and production services — all managed with Kubernetes (K3s), monitored 24/7.",
+    "homelab-component-details": "Learn more about the homelab",
     "homelab-component-status-title": "Live service status",
     "homelab-component-status-link": "Open in Uptime Kuma",
     "footer-component-title": "All rights reserved.",
@@ -40,5 +41,13 @@
     "legal-privacy-analytics": "This site uses Vercel Analytics and Vercel Speed Insights to monitor technical performance and aggregated, anonymized visitor metrics. These tools do not use intrusive third-party advertising cookies, do not create personal profiles, and do not track you across other websites.",
     "legal-privacy-data": "No personal data is collected without your consent, nor sold or shared with third parties. In accordance with the GDPR, you have the right to access, rectify, or delete your personal information.",
     "legal-links-title": "5. External Links & Third-Party Services",
-    "legal-links-desc": "This site contains hyperlinks to external third-party services (GitHub, LinkedIn, Uptime Kuma, project demos). The publisher exercises no control over external platforms and assumes no liability for their content or privacy practices."
+    "legal-links-desc": "This site contains hyperlinks to external third-party services (GitHub, LinkedIn, Uptime Kuma, project demos). The publisher exercises no control over external platforms and assumes no liability for their content or privacy practices.",
+    "project-page-back": "Back to projects",
+    "project-page-stack": "Tech stack",
+    "project-page-links": "Links",
+    "project-page-code": "View the code",
+    "project-page-demo": "Live demo",
+    "project-page-video": "Watch the video",
+    "project-page-about": "About this project",
+    "project-page-screenshots": "Screenshots"
 }

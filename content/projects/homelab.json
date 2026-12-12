@@ -1,14 +1,29 @@
 {
     "id": "homelab",
+    "slug": "homelab",
     "order": 4,
     "image": "/projects/homelab.svg",
     "link": "#homelab",
+    "uptimeStatus": true,
+    "stack": [
+        "Kubernetes",
+        "K3s",
+        "Uptime Kuma"
+    ],
     "en": {
         "title": "Homelab & Infrastructure",
-        "description": "Self-hosted bare-metal infrastructure running Kubernetes (K3s), hosting personal projects, automated deployments, and 24/7 Uptime Kuma monitoring."
+        "description": "Self-hosted bare-metal infrastructure running Kubernetes (K3s), hosting personal projects, automated deployments, and 24/7 Uptime Kuma monitoring.",
+        "longDescription": [
+            "My homelab is a self-hosted, bare-metal infrastructure that runs Kubernetes through K3s. It hosts my personal projects and relies on automated deployments to keep them up to date. It currently hosts the public demos of Junqo and Krynon.",
+            "Availability is monitored 24/7 with Uptime Kuma, and the live status is displayed on the homepage of this site. It is where I practise infrastructure, deployment and monitoring on real services."
+        ]
     },
     "fr": {
         "title": "Homelab & Infrastructure",
-        "description": "Infrastructure auto-hébergée sur serveurs bare-metal sous Kubernetes (K3s), hébergeant des projets personnels, déploiements automatisés et surveillance Uptime Kuma 24/7."
+        "description": "Infrastructure auto-hébergée sur serveurs bare-metal sous Kubernetes (K3s), hébergeant des projets personnels, déploiements automatisés et surveillance Uptime Kuma 24/7.",
+        "longDescription": [
+            "Mon homelab est une infrastructure auto-hébergée sur serveurs bare-metal, qui fait tourner Kubernetes grâce à K3s. Elle héberge mes projets personnels et s'appuie sur des déploiements automatisés pour les maintenir à jour. Elle héberge actuellement les démos publiques de Junqo et de Krynon.",
+            "La disponibilité est surveillée 24/7 avec Uptime Kuma, et l'état en direct est affiché sur la page d'accueil de ce site. C'est là que je pratique l'infrastructure, le déploiement et la supervision sur de vrais services."
+        ]
     }
 }

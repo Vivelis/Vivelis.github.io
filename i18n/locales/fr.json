@@ -13,6 +13,7 @@
     "technologies-component-link": "En savoir plus",
     "homelab-component-title": "Mon Homelab",
     "homelab-component-description": "Je gère une infrastructure auto-hébergée sur des serveurs bare-metal à la maison. Elle héberge des projets personnels, des environnements de développement et des services en production — le tout géré avec Kubernetes (K3s) et surveillé 24h/24.",
+    "homelab-component-details": "En savoir plus sur le homelab",
     "homelab-component-status-title": "État des services en direct",
     "homelab-component-status-link": "Ouvrir dans Uptime Kuma",
     "footer-component-title": "Tous droits réservés.",
@@ -40,5 +41,13 @@
     "legal-privacy-analytics": "Ce site intègre Vercel Analytics et Vercel Speed Insights afin de suivre les performances techniques et des statistiques de fréquentation globales et anonymisées. Ces outils ne requièrent aucun cookie tiers publicitaire, n'exploitent aucune donnée de profilage et ne tracent pas votre navigation entre différents sites web.",
     "legal-privacy-data": "Aucune donnée personnelle n'est collectée à votre insu ni transmise ou commercialisée à des tiers. Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression des éventuelles informations vous concernant.",
     "legal-links-title": "5. Liens externes & Services tiers",
-    "legal-links-desc": "Ce site contient des liens hypertextes vers des plateformes et services tiers (GitHub, LinkedIn, Uptime Kuma, démos de projets). L'éditeur ne saurait être tenu responsable du contenu, des pratiques ou des politiques de confidentialité de ces sites externes."
+    "legal-links-desc": "Ce site contient des liens hypertextes vers des plateformes et services tiers (GitHub, LinkedIn, Uptime Kuma, démos de projets). L'éditeur ne saurait être tenu responsable du contenu, des pratiques ou des politiques de confidentialité de ces sites externes.",
+    "project-page-back": "Retour aux projets",
+    "project-page-stack": "Stack technique",
+    "project-page-links": "Liens",
+    "project-page-code": "Voir le code",
+    "project-page-demo": "Démo en ligne",
+    "project-page-video": "Voir la vidéo",
+    "project-page-about": "À propos du projet",
+    "project-page-screenshots": "Captures d'écran"
 }

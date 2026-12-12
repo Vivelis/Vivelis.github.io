@@ -1,13 +1,27 @@
 {
     "id": "my-rpg",
+    "slug": "my-rpg",
     "image": "/projects/my-rpg.svg",
     "link": "https://github.com/Vivelis/Epitech-project-RPG/blob/main/README.md",
     "en": {
         "title": "MyRPG",
-        "description": "A small RPG game made in C with the CSFML library."
+        "description": "A small RPG game made in C with the CSFML library.",
+        "longDescription": [
+            "MyRPG is a small RPG game made in C in two weeks as an Epitech project. It is built on the CSFML library, the C binding of SFML, for graphics, windowing and input.",
+            "The repository contains the full game code and a README describing the project. It was an exercise in structuring a larger C codebase around a game loop."
+        ]
     },
     "fr": {
         "title": "MyRPG",
-        "description": "Un petit jeu RPG réalisé en C avec la bibliothèque CSFML."
-    }
+        "description": "Un petit jeu RPG réalisé en C avec la bibliothèque CSFML.",
+        "longDescription": [
+            "MyRPG est un petit jeu RPG réalisé en C en deux semaines dans le cadre d'un projet Epitech. Il repose sur la bibliothèque CSFML, le binding C de SFML, pour l'affichage, la fenêtre et les entrées.",
+            "Le dépôt contient le code complet du jeu et un README décrivant le projet. Ce fut un exercice pour structurer une base de code C plus importante autour d'une boucle de jeu."
+        ]
+    },
+    "stack": [
+        "C",
+        "CSFML",
+        "Makefile"
+    ]
 }

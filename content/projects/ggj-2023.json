@@ -1,13 +1,27 @@
 {
     "id": "ggj-2023",
+    "slug": "ggj-2023",
     "image": "/projects/ggj-2023.svg",
     "link": "https://github.com/Vivelis/FollowTheRoots",
     "en": {
         "title": "Global Game Jam 2023 (FollowTheRoots)",
-        "description": "A small platformer game made for the Global Game Jam 2023."
+        "description": "A small platformer game made for the Global Game Jam 2023.",
+        "longDescription": [
+            "FollowTheRoots is a small platformer made for the Global Game Jam 2023, whose theme naturally led to a game built around roots. Like every jam project, it was designed, built and polished within a very short time frame.",
+            "It is built with Unity and C#, and uses custom HLSL shaders for its visual effects. The source code is available on GitHub."
+        ]
     },
     "fr": {
         "title": "Global Game Jam 2023 (FollowTheRoots)",
-        "description": "Un petit jeu de plateforme réalisé pour la Global Game Jam 2023."
-    }
+        "description": "Un petit jeu de plateforme réalisé pour la Global Game Jam 2023.",
+        "longDescription": [
+            "FollowTheRoots est un petit jeu de plateforme réalisé pour la Global Game Jam 2023, dont le thème a naturellement mené à un jeu construit autour des racines. Comme tout projet de jam, il a été conçu, développé et peaufiné en très peu de temps.",
+            "Il est développé avec Unity et C#, et utilise des shaders HLSL personnalisés pour ses effets visuels. Le code source est disponible sur GitHub."
+        ]
+    },
+    "stack": [
+        "Unity",
+        "C#",
+        "HLSL"
+    ]
 }

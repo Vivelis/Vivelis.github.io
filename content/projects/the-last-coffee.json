@@ -1,13 +1,26 @@
 {
     "id": "the-last-coffee",
+    "slug": "the-last-coffee",
     "image": "/projects/the-last-coffee.svg",
     "link": "https://github.com/Vivelis/The-Last-Coffee",
     "en": {
         "title": "TheLastCoffee",
-        "description": "A personal project game.\nThe pitch :\nYou see in the new that you have the last cup of coffee on the earth.\nNow you need to escape a hord of of people craving caffeine !"
+        "description": "A personal project game.\nThe pitch :\nYou see in the new that you have the last cup of coffee on the earth.\nNow you need to escape a hord of of people craving caffeine !",
+        "longDescription": [
+            "TheLastCoffee is a personal game project. The pitch: you learn from the news that you own the last cup of coffee on Earth, and you now have to escape a horde of people craving caffeine.",
+            "It is made with Unity and C#, and its source code is available on GitHub."
+        ]
     },
     "fr": {
         "title": "TheLastCoffee",
-        "description": "Un jeu personnel.\nLe pitch :\nVous voyez aux infos que vous avez la dernière tasse de café sur Terre.\nMaintenant, vous devez échapper à une horde de personnes en manque de caféine !"
-    }
+        "description": "Un jeu personnel.\nLe pitch :\nVous voyez aux infos que vous avez la dernière tasse de café sur Terre.\nMaintenant, vous devez échapper à une horde de personnes en manque de caféine !",
+        "longDescription": [
+            "TheLastCoffee est un projet de jeu personnel. Le pitch : vous apprenez aux infos que vous possédez la dernière tasse de café sur Terre, et vous devez maintenant échapper à une horde de personnes en manque de caféine.",
+            "Il est réalisé avec Unity et C#, et son code source est disponible sur GitHub."
+        ]
+    },
+    "stack": [
+        "Unity",
+        "C#"
+    ]
 }
