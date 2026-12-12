@@ -15,7 +15,7 @@ function escapeHtml(text: string): string {
 }
 
 async function getPage(path: string): Promise<{ status: number; html: string }> {
-  const response = await fetch(`${baseUrl}${path}`);
+  const response = await fetch(`${baseUrl}${path}`, { headers: { accept: "text/html" } });
   return { status: response.status, html: await response.text() };
 }
 
@@ -88,20 +88,19 @@ describe("sitemap and robots", () => {
     const paths = locs.map((loc) => new URL(loc).pathname);
     expect(paths).toContain("/");
     expect(paths).toContain("/en");
-    expect(paths).toContain("/legal");
-    expect(paths).toContain("/en/legal");
+    expect(paths).not.toContain("/legal");
+    expect(paths).not.toContain("/en/legal");
     for (const { project } of projectFiles) {
       expect(paths, project.slug).toContain(`/projects/${project.slug}`);
       expect(paths, project.slug).toContain(`/en/projects/${project.slug}`);
     }
-    expect(locs.length).toBe(4 + projectFiles.length * 2);
+    expect(locs.length).toBe(2 + projectFiles.length * 2);
   });
 
   it("uses the stored update date as lastmod", async () => {
     const { html: xml } = await getPage("/sitemap-pages.xml");
     const dates = new Set([...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]));
     const expected = new Set(projectFiles.map(({ project }) => project.updatedAt));
-    expected.add("2026-10-11");
     expect(dates).toEqual(expected);
   });
 
@@ -165,9 +164,45 @@ describe("structured data and social image", () => {
   });
 });
 
-describe("unknown project", () => {
-  it("answers a real 404", async () => {
-    const { status } = await getPage("/projects/does-not-exist");
+describe("legal notice", () => {
+  it.each([
+    { path: "/legal", lang: "fr-FR" },
+    { path: "/en/legal", lang: "en-US" },
+  ])("is kept out of search results but its links are followed: $path", async ({ path, lang }) => {
+    const { status, html } = await getPage(path);
+    expect(status).toBe(200);
+    const robots = [...html.matchAll(/<meta name="robots" content="([^"]*)"/g)].map((match) => match[1]);
+    expect(robots).toEqual(["noindex, follow"]);
+    expect(html).toContain(`lang="${lang}"`);
+    expect(html).toMatch(/<meta property="og:title" content="[^"]+ \| Macéo Jalbert"/);
+  });
+});
+
+describe("error page", () => {
+  it.each([
+    { path: "/does-not-exist", title: "Page introuvable", home: 'href="/"', lang: "fr-FR" },
+    { path: "/en/does-not-exist", title: "Page not found", home: 'href="/en"', lang: "en-US" },
+    { path: "/projects/does-not-exist", title: "Page introuvable", home: 'href="/"', lang: "fr-FR" },
+    { path: "/en/projects/does-not-exist", title: "Page not found", home: 'href="/en"', lang: "en-US" },
+  ])("answers a translated 404 with a link home: $path", async ({ path, title, home, lang }) => {
+    const { status, html } = await getPage(path);
     expect(status).toBe(404);
+    expect(html).toContain(`<title>${title} | Macéo Jalbert</title>`);
+    expect(html).toMatch(new RegExp(`<h1[^>]*>${title}</h1>`));
+    expect(html).toContain(`lang="${lang}"`);
+    expect(html).toContain(home);
+    const robots = [...html.matchAll(/<meta name="robots" content="([^"]*)"/g)].map((match) => match[1]);
+    expect(robots).toEqual(["noindex, follow"]);
+    expect(html).not.toContain('rel="canonical"');
+  });
+
+  it.each([
+    { path: "/oups-introuvable", projectsHref: "/#projects", quips: ["déployé en prod un vendredi", "partie prendre un café", "Ça marche sur ma machine", "game jam ailleurs", "bug dans la matrice"] },
+    { path: "/en/oops-missing", projectsHref: "/en#projects", quips: ["deployed to production on a Friday", "went out for coffee", "Works on my machine", "game jam somewhere else", "bug in the matrix"] },
+  ])("shows the requested path in a terminal and one joke: $path", async ({ path, projectsHref, quips }) => {
+    const { html } = await getPage(path);
+    expect(html).toContain(`cd ${path}`);
+    expect(html).toContain(`href="${projectsHref}"`);
+    expect(quips.filter((quip) => html.includes(quip))).toHaveLength(1);
   });
 });

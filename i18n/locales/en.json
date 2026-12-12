@@ -49,5 +49,18 @@
     "project-page-demo": "Live demo",
     "project-page-video": "Watch the video",
     "project-page-about": "About this project",
-    "project-page-screenshots": "Screenshots"
+    "project-page-screenshots": "Screenshots",
+    "error-page-title-404": "Page not found",
+    "error-page-message-404": "The page you are looking for does not exist or has been moved.",
+    "error-page-title-generic": "Something went wrong",
+    "error-page-message-generic": "An unexpected error occurred. Please try again later.",
+    "error-page-home": "Back to home",
+    "error-page-projects": "See my projects",
+    "error-page-terminal-404": "bash: cd: {path}: No such page or directory",
+    "error-page-terminal-generic": "Segmentation fault (core dumped)",
+    "error-page-quip-1": "Someone deployed to production on a Friday. This page didn't survive.",
+    "error-page-quip-2": "This page went out for coffee.",
+    "error-page-quip-3": "Works on my machine... but this page doesn't exist there either.",
+    "error-page-quip-4": "This page is doing a game jam somewhere else.",
+    "error-page-quip-5": "There's a bug in the matrix. Or a typo in the URL."
 }

@@ -11,26 +11,17 @@ import {
 const { t } = useI18n();
 const localePath = useLocalePath();
 
-useHead({
-  title: () => `${t('legal-page-title')} | Macéo Jalbert`,
-  meta: [
-    {
-      name: 'description',
-      content: () => t('legal-page-meta-description')
-    },
-    {
-      name: 'robots',
-      content: 'index, follow'
-    },
-    {
-      property: 'og:title',
-      content: () => `${t('legal-page-title')} | Macéo Jalbert`
-    },
-    {
-      property: 'og:description',
-      content: () => t('legal-page-meta-description')
-    }
-  ]
+const pageTitle = () => `${t('legal-page-title')} | Macéo Jalbert`;
+const pageDescription = () => t('legal-page-meta-description');
+
+useSeoMeta({
+  title: pageTitle,
+  description: pageDescription,
+  ogTitle: pageTitle,
+  ogDescription: pageDescription,
+  twitterTitle: pageTitle,
+  twitterDescription: pageDescription,
+  robots: 'noindex, follow',
 });
 </script>
 

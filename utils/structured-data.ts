@@ -1,4 +1,5 @@
 import type { Project, SiteLocale } from "../types/project";
+import { getLanguageTag } from "./locale";
 import { getSocialImage, isExternalLink, toMetaDescription } from "./project";
 
 const PERSON_NAME = "Macéo Jalbert";
@@ -15,7 +16,6 @@ const PERSON_TOPICS = [
   "Technology",
   "UX and product design",
 ];
-const JSON_LD_LANGUAGES: Record<SiteLocale, string> = { fr: "fr-FR", en: "en-US" };
 
 type JsonLd = Record<string, unknown>;
 
@@ -74,7 +74,7 @@ export function buildProjectJsonLd(options: ProjectJsonLdOptions): JsonLd {
     name: content.title,
     description: toMetaDescription(content.description),
     url: `${siteUrl}${pagePath}`,
-    inLanguage: JSON_LD_LANGUAGES[locale],
+    inLanguage: getLanguageTag(locale),
     dateModified: project.updatedAt,
     keywords: project.stack,
     author: { "@type": "Person", "@id": getPersonId(siteUrl), name: PERSON_NAME },

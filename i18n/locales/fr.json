@@ -49,5 +49,18 @@
     "project-page-demo": "Démo en ligne",
     "project-page-video": "Voir la vidéo",
     "project-page-about": "À propos du projet",
-    "project-page-screenshots": "Captures d'écran"
+    "project-page-screenshots": "Captures d'écran",
+    "error-page-title-404": "Page introuvable",
+    "error-page-message-404": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "error-page-title-generic": "Une erreur est survenue",
+    "error-page-message-generic": "Une erreur inattendue s'est produite. Veuillez réessayer plus tard.",
+    "error-page-home": "Retour à l'accueil",
+    "error-page-projects": "Voir mes projets",
+    "error-page-terminal-404": "bash: cd: {path} : aucune page de ce nom",
+    "error-page-terminal-generic": "Erreur de segmentation (core dumped)",
+    "error-page-quip-1": "Quelqu'un a déployé en prod un vendredi. Cette page n'a pas survécu.",
+    "error-page-quip-2": "Cette page est partie prendre un café.",
+    "error-page-quip-3": "Ça marche sur ma machine... mais cette page n'y existe pas non plus.",
+    "error-page-quip-4": "Cette page fait une game jam ailleurs.",
+    "error-page-quip-5": "Il y a un bug dans la matrice. Ou une faute de frappe dans l'URL."
 }
