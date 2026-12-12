@@ -4,7 +4,8 @@ import { eventHandler, setHeader } from "h3";
 export default eventHandler(async (event) => {
   const projects = await queryCollection(event, "projects").select("slug", "updatedAt").all();
 
-  const homeLastmod = latestDate(projects.map((project) => project.updatedAt));
+  const homeLastmod =
+    projects.length > 0 ? latestDate(projects.map((project) => project.updatedAt)) : undefined;
   const pages: SitemapPage[] = [
     { path: "/", lastmod: homeLastmod },
     ...projects.map((project) => ({

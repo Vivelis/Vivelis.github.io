@@ -5,19 +5,27 @@ import type { Project } from "~/types/project";
 const route = useRoute();
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
-const { public: publicConfig } = useRuntimeConfig();
+const siteUrl = normalizeSiteUrl(useRuntimeConfig().public.siteUrl);
 
 const slug = computed(() => String(route.params.slug));
 
-const { data: project } = await useAsyncData<Project | null>(
+const { data: project, status } = await useAsyncData<Project | null>(
   () => `project-${slug.value}`,
   () => queryCollection("projects").where("slug", "=", slug.value).first(),
   { watch: [slug] },
 );
 
+const PROJECT_NOT_FOUND = { statusCode: 404, statusMessage: "Project not found" };
+
 if (!project.value) {
-  throw createError({ statusCode: 404, statusMessage: "Project not found", fatal: true });
+  throw createError({ ...PROJECT_NOT_FOUND, fatal: true });
 }
+
+watch(status, (value) => {
+  if (value === "success" && !project.value) {
+    showError(PROJECT_NOT_FOUND);
+  }
+});
 
 const currentLocale = computed(() => (isSiteLocale(locale.value) ? locale.value : "fr"));
 const content = computed(() => project.value?.[currentLocale.value]);
@@ -26,7 +34,7 @@ const metaDescription = computed(() => toMetaDescription(content.value?.descript
 const screenshots = computed(() => (project.value ? getScreenshots(project.value) : []));
 const socialImage = computed(() => {
   const path = project.value ? getSocialImage(project.value) : undefined;
-  return path ? `${publicConfig.siteUrl}${path}` : undefined;
+  return path ? `${siteUrl}${path}` : undefined;
 });
 
 const projectJsonLd = computed(() =>
@@ -35,7 +43,7 @@ const projectJsonLd = computed(() =>
         buildProjectJsonLd({
           project: project.value,
           locale: currentLocale.value,
-          siteUrl: String(publicConfig.siteUrl),
+          siteUrl,
           pagePath: localePath(`/projects/${project.value.slug}`),
         }),
       )

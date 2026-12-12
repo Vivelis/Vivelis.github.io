@@ -16,9 +16,15 @@ const close = () => {
 };
 
 // "/" for French (default locale), "/en/..." for English.
-const getTargetLocalePath = (code: string) => switchLocalePath(code);
+const isMounted = ref(false);
+
+const getTargetLocalePath = (code: string) => {
+  const path = switchLocalePath(code);
+  return isMounted.value ? path : path.replace(/#.*$/, '');
+};
 
 onMounted(() => {
+  isMounted.value = true;
   const handleClickOutside = (event: MouseEvent) => {
     if (switcherRef.value && !switcherRef.value.contains(event.target as Node)) {
       isOpen.value = false;

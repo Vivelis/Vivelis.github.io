@@ -38,6 +38,19 @@ yarn dev
 bun run dev
 ```
 
+## Tests
+
+Unit tests and end-to-end tests (the e2e suite builds the site and serves it on a free port).
+The build uses `https://example.test` URLs unless `NUXT_PUBLIC_SITE_URL` and `NUXT_PUBLIC_UPTIME_KUMA_URL` are already set in the environment.
+
+```bash
+npm run test:unit
+npm run test:e2e
+npm test
+```
+
+Set `E2E_SKIP_BUILD=1` to reuse the existing `.output` build.
+
 ## Production
 
 Build the application for production:

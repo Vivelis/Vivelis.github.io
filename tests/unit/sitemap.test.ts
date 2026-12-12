@@ -56,6 +56,12 @@ describe("buildSitemapXml", () => {
     expect(xml).toContain('hreflang="x-default" href="https://example.com/projects/junqo"');
   });
 
+  it("omits lastmod for a page without date", () => {
+    const withoutDate = buildSitemapXml("https://example.com", [{ path: "/" }]);
+    expect(withoutDate).not.toContain("<lastmod>");
+    expect(withoutDate).toContain("<loc>https://example.com/</loc>");
+  });
+
   it("escapes special characters", () => {
     const escaped = buildSitemapXml("https://example.com", [{ path: "/a&b", lastmod: "2026-01-01" }]);
     expect(escaped).toContain("/a&amp;b");

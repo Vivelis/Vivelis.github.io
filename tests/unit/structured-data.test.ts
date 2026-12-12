@@ -35,7 +35,7 @@ describe("buildPersonJsonLd", () => {
       "https://github.com/Vivelis",
       "https://www.linkedin.com/in/mac%C3%A9o-jalbert-200025222/",
     ]);
-    expect(person.image).toBe("https://example.com/og-image.png");
+    expect(person.image).toBe("https://example.com/logo.png");
   });
 });
 
@@ -66,6 +66,17 @@ describe("buildProjectJsonLd", () => {
     });
     expect(node.author).toMatchObject({ "@type": "Person", "@id": getPersonId(siteUrl) });
     expect(node.inLanguage).toBe("fr-FR");
+  });
+
+  it("credits the owner as contributor on team projects", () => {
+    const node = buildProjectJsonLd({
+      project: buildProject({ authorship: "contributor" }),
+      locale: "en",
+      siteUrl,
+      pagePath: "/en/projects/demo",
+    });
+    expect(node).not.toHaveProperty("author");
+    expect(node.contributor).toMatchObject({ "@id": getPersonId(siteUrl) });
   });
 
   it("falls back to CreativeWork without a public repository", () => {

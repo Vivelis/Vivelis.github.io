@@ -35,12 +35,12 @@ useSeoMeta({
   robots: "noindex, follow",
 });
 
-function goHome(): Promise<void> {
-  return clearError({ redirect: localePath("/") });
-}
-
-function goToProjects(): Promise<void> {
-  return clearError({ redirect: `${localePath("/")}#projects` });
+function leaveErrorPage(event: MouseEvent, destination: string): void {
+  if (!isPlainLeftClick(event)) {
+    return;
+  }
+  event.preventDefault();
+  clearError({ redirect: destination });
 }
 </script>
 
@@ -59,10 +59,14 @@ function goToProjects(): Promise<void> {
       <ErrorTerminal :command="terminalCommand" :output="terminalOutput" :exit-code="error.statusCode" />
 
       <div class="mt-10 flex flex-wrap justify-center gap-3">
-        <a :href="localePath('/')" class="btn btn-primary" @click.prevent="goHome">
+        <a :href="localePath('/')" class="btn btn-primary" @click="leaveErrorPage($event, localePath('/'))">
           {{ t("error-page-home") }}
         </a>
-        <a :href="`${localePath('/')}#projects`" class="btn btn-secondary" @click.prevent="goToProjects">
+        <a
+          :href="`${localePath('/')}#projects`"
+          class="btn btn-secondary"
+          @click="leaveErrorPage($event, `${localePath('/')}#projects`)"
+        >
           {{ t("error-page-projects") }}
         </a>
       </div>

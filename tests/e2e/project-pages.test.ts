@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, inject, it } from "vitest";
-import { readProjectFiles } from "../support/projects";
+import { isRecord, readProjectFiles } from "../support/projects";
 
 const baseUrl = inject("baseUrl");
 const projectFiles = readProjectFiles();
@@ -126,9 +126,9 @@ describe("sitemap and robots", () => {
 });
 
 function readJsonLd(html: string): Record<string, unknown>[] {
-  return [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(
-    (match) => JSON.parse(match[1] ?? "{}") as Record<string, unknown>,
-  );
+  return [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .map((match): unknown => JSON.parse(match[1] ?? "null"))
+    .filter(isRecord);
 }
 
 describe("structured data and social image", () => {
@@ -138,7 +138,7 @@ describe("structured data and social image", () => {
     expect(person).toBeDefined();
     expect(String(person?.["@id"])).toMatch(/\/#person$/);
     expect(person?.sameAs).toContain("https://github.com/Vivelis");
-    expect(String(person?.image)).toMatch(/\/og-image\.png$/);
+    expect(String(person?.image)).toMatch(/\/logo\.png$/);
   });
 
   it("uses a 1200x630 PNG as default social image", async () => {
@@ -159,7 +159,9 @@ describe("structured data and social image", () => {
     expect(work, "project node").toBeDefined();
     expect(work?.name).toBe(project.fr.title);
     expect(work?.dateModified).toBe(project.updatedAt);
-    expect(work?.author).toMatchObject({ "@id": person?.["@id"] });
+    expect(work?.[project.authorship === "contributor" ? "contributor" : "author"]).toMatchObject({
+      "@id": person?.["@id"],
+    });
     expect(work?.["@type"]).toBe(project.link.startsWith("#") ? "CreativeWork" : "SoftwareSourceCode");
   });
 });

@@ -10,6 +10,7 @@ export interface Project {
   id: string;
   slug: string;
   updatedAt: string;
+  authorship?: "author" | "contributor" | null;
   order?: number | null;
   image?: string | null;
   images?: string[] | null;

@@ -11,6 +11,10 @@ declare module "vitest" {
 
 const rootDirectory = join(import.meta.dirname, "../..");
 const serverReadyTimeoutMs = 30_000;
+const buildEnvironmentDefaults = {
+  NUXT_PUBLIC_SITE_URL: "https://example.test",
+  NUXT_PUBLIC_UPTIME_KUMA_URL: "https://status.example.test",
+};
 
 function findFreePort(): Promise<number> {
   return new Promise((resolve, reject) => {
@@ -29,16 +33,19 @@ function findFreePort(): Promise<number> {
   });
 }
 
+async function isServerReady(baseUrl: string): Promise<boolean> {
+  try {
+    return (await fetch(baseUrl)).ok;
+  } catch {
+    return false;
+  }
+}
+
 async function waitForServer(baseUrl: string): Promise<void> {
   const deadline = Date.now() + serverReadyTimeoutMs;
   while (Date.now() < deadline) {
-    try {
-      const response = await fetch(baseUrl);
-      if (response.ok) {
-        return;
-      }
-    } catch {
-      // The server is not listening yet.
+    if (await isServerReady(baseUrl)) {
+      return;
     }
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
@@ -53,7 +60,11 @@ async function waitForServer(baseUrl: string): Promise<void> {
  */
 export default async function setup(project: TestProject): Promise<() => void> {
   if (!process.env.E2E_SKIP_BUILD) {
-    execFileSync("npx", ["nuxt", "build"], { cwd: rootDirectory, stdio: "inherit" });
+    execFileSync("npx", ["nuxt", "build"], {
+      cwd: rootDirectory,
+      stdio: "inherit",
+      env: { ...buildEnvironmentDefaults, ...process.env },
+    });
   }
 
   const port = await findFreePort();

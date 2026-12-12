@@ -40,7 +40,7 @@ export function buildPersonJsonLd(siteUrl: string): JsonLd {
     "@id": getPersonId(siteUrl),
     name: PERSON_NAME,
     url: siteUrl,
-    image: `${siteUrl}/og-image.png`,
+    image: `${siteUrl}/logo.png`,
     jobTitle: "Developer / Student in Computer Science",
     description:
       "Étudiant en informatique et développeur passionné par la création de projets web innovants, les technologies modernes et les solutions créatives.",
@@ -53,7 +53,6 @@ export interface ProjectJsonLdOptions {
   project: Project;
   locale: SiteLocale;
   siteUrl: string;
-  /** Path of the project page, locale prefix included. */
   pagePath: string;
 }
 
@@ -77,7 +76,11 @@ export function buildProjectJsonLd(options: ProjectJsonLdOptions): JsonLd {
     inLanguage: getLanguageTag(locale),
     dateModified: project.updatedAt,
     keywords: project.stack,
-    author: { "@type": "Person", "@id": getPersonId(siteUrl), name: PERSON_NAME },
+    [project.authorship === "contributor" ? "contributor" : "author"]: {
+      "@type": "Person",
+      "@id": getPersonId(siteUrl),
+      name: PERSON_NAME,
+    },
     ...(hasRepository ? { codeRepository: project.link } : {}),
     ...(socialImage ? { image: `${siteUrl}${socialImage}` } : {}),
   };

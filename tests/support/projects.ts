@@ -4,8 +4,8 @@ import type { LocalizedProject, Project } from "../../types/project";
 
 const projectsDirectory = join(import.meta.dirname, "../../content/projects");
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function isStringArray(value: unknown): value is string[] {

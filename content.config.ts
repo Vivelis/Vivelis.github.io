@@ -1,4 +1,5 @@
 import { defineCollection, defineContentConfig, z } from "@nuxt/content";
+import { isValidIsoDate } from "./utils/date";
 export default defineContentConfig({
   collections: {
     projects: defineCollection({
@@ -7,7 +8,8 @@ export default defineContentConfig({
       schema: z.object({
         id: z.string(),
         slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
-        updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        authorship: z.enum(["author", "contributor"]).optional(),
+        updatedAt: z.string().refine(isValidIsoDate, "updatedAt must be a real date formatted YYYY-MM-DD"),
         order: z.number().optional(),
         image: z.string().optional(),
         images: z.array(z.string()).optional(),

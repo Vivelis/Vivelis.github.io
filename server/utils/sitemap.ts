@@ -1,10 +1,8 @@
 import type { SiteLocale } from "../../types/project";
 
 export interface SitemapPage {
-  /** Path in the default locale, without prefix: "/" or "/projects/junqo". */
   path: string;
-  /** Last modification date, formatted YYYY-MM-DD. */
-  lastmod: string;
+  lastmod?: string;
 }
 
 const DEFAULT_LOCALE: SiteLocale = "fr";
@@ -59,7 +57,7 @@ function buildUrlEntry(siteUrl: string, page: SitemapPage, locale: SiteLocale): 
   return [
     "  <url>",
     `    <loc>${escapeXml(siteUrl + localizedPath(page.path, locale))}</loc>`,
-    `    <lastmod>${page.lastmod}</lastmod>`,
+    ...(page.lastmod ? [`    <lastmod>${page.lastmod}</lastmod>`] : []),
     ...alternates,
     "  </url>",
   ].join("\n");

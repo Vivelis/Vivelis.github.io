@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { basename, join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { isValidIsoDate } from "../../utils/date";
 import { readProjectFiles } from "../support/projects";
 
 const publicDirectory = join(import.meta.dirname, "../../public");
@@ -25,6 +26,10 @@ describe("project content files", () => {
     it.each(["en", "fr"] as const)("has a full %s description", (locale) => {
       expect(project[locale].longDescription.length).toBeGreaterThan(0);
       expect(project[locale].longDescription.every((paragraph) => paragraph.trim().length > 0)).toBe(true);
+    });
+
+    it("has a real update date", () => {
+      expect(isValidIsoDate(project.updatedAt)).toBe(true);
     });
 
     it("lists its tech stack", () => {

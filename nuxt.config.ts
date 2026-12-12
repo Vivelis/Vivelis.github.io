@@ -1,8 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from "@tailwindcss/vite";
+import { normalizeSiteUrl } from "./utils/normalize-site-url";
 import { buildPersonJsonLd, serializeJsonLd } from "./utils/structured-data";
 
-const siteUrl = import.meta.env.NUXT_PUBLIC_SITE_URL;
+const siteUrl = normalizeSiteUrl(import.meta.env.NUXT_PUBLIC_SITE_URL);
 const uptimeKumaUrl = import.meta.env.NUXT_PUBLIC_UPTIME_KUMA_URL;
 
 const isDevelopment = process.env.NODE_ENV === "development"
@@ -77,7 +78,7 @@ export default defineNuxtConfig({
     },
   },
   i18n: {
-    baseUrl: siteUrl,
+    baseUrl: siteUrl || undefined,
     locales: [
       { code: "fr", language: "fr-FR", name: "Français", file: "fr.json" },
       { code: "en", language: "en-US", name: "English", file: "en.json" },
