@@ -32,7 +32,7 @@ describe("buildSitemapXml", () => {
   it("lists every page in both locales", () => {
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     expect(locs).toEqual([
-      "https://example.com/",
+      "https://example.com",
       "https://example.com/en",
       "https://example.com/projects/junqo",
       "https://example.com/en/projects/junqo",
@@ -51,6 +51,11 @@ describe("buildSitemapXml", () => {
     expect(xml.split('hreflang="x-default"').length - 1).toBe(entryCount);
   });
 
+  it("writes the home page URL without trailing slash", () => {
+    expect(xml).toContain('hreflang="x-default" href="https://example.com" />');
+    expect(xml).not.toContain('"https://example.com/"');
+  });
+
   it("points alternates of a page to the same pair of URLs", () => {
     expect(xml).toContain('hreflang="en" href="https://example.com/en/projects/junqo"');
     expect(xml).toContain('hreflang="x-default" href="https://example.com/projects/junqo"');
@@ -59,7 +64,7 @@ describe("buildSitemapXml", () => {
   it("omits lastmod for a page without date", () => {
     const withoutDate = buildSitemapXml("https://example.com", [{ path: "/" }]);
     expect(withoutDate).not.toContain("<lastmod>");
-    expect(withoutDate).toContain("<loc>https://example.com/</loc>");
+    expect(withoutDate).toContain("<loc>https://example.com</loc>");
   });
 
   it("escapes special characters", () => {

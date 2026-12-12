@@ -33,6 +33,10 @@ export function latestDate(dates: readonly string[]): string {
   return others.reduce((latest, date) => (date > latest ? date : latest), first);
 }
 
+function toAbsoluteUrl(siteUrl: string, localePath: string): string {
+  return localePath === "/" ? siteUrl : siteUrl + localePath;
+}
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -48,13 +52,13 @@ function buildAlternateLink(hreflang: string, href: string): string {
 function buildUrlEntry(siteUrl: string, page: SitemapPage, locale: SiteLocale): string {
   const alternates = [
     ...SITE_LOCALES.map((alternate) =>
-      buildAlternateLink(alternate, siteUrl + localizedPath(page.path, alternate)),
+      buildAlternateLink(alternate, toAbsoluteUrl(siteUrl, localizedPath(page.path, alternate))),
     ),
-    buildAlternateLink("x-default", siteUrl + localizedPath(page.path, DEFAULT_LOCALE)),
+    buildAlternateLink("x-default", toAbsoluteUrl(siteUrl, localizedPath(page.path, DEFAULT_LOCALE))),
   ];
   return [
     "  <url>",
-    `    <loc>${escapeXml(siteUrl + localizedPath(page.path, locale))}</loc>`,
+    `    <loc>${escapeXml(toAbsoluteUrl(siteUrl, localizedPath(page.path, locale)))}</loc>`,
     ...(page.lastmod ? [`    <lastmod>${page.lastmod}</lastmod>`] : []),
     ...alternates,
     "  </url>",
@@ -63,6 +67,7 @@ function buildUrlEntry(siteUrl: string, page: SitemapPage, locale: SiteLocale): 
 
 /**
  * Renders a sitemap with one entry per page and locale, each listing all its language alternates.
+ * The home page URL has no trailing slash, like the canonical and hreflang links of the pages.
  * @param siteUrl - Absolute site URL, without trailing slash.
  * @param pages - The pages to list, with their default-locale path and last modification date.
  * @returns The sitemap XML document.

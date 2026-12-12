@@ -21,6 +21,22 @@ describe("sitemap and robots", () => {
     expect(locs.length).toBe(2 + projectFiles.length * 2);
   });
 
+  it("lists the exact canonical and alternate URLs declared in the head of each page", async () => {
+    const { html: xml } = await getPage("/sitemap-pages.xml");
+    const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1] ?? "");
+    expect(entries.length).toBeGreaterThan(0);
+    for (const entry of entries) {
+      const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1] ?? "";
+      const { html } = await getPage(new URL(loc).pathname);
+      expect(html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1], loc).toBe(loc);
+      for (const hreflang of ["fr", "en", "x-default"]) {
+        const inSitemap = entry.match(new RegExp(`hreflang="${hreflang}" href="([^"]+)"`))?.[1];
+        const inHead = html.match(new RegExp(`<link[^>]*href="([^"]+)"[^>]*hreflang="${hreflang}"`))?.[1];
+        expect(inSitemap, `${loc} ${hreflang}`).toBe(inHead);
+      }
+    }
+  });
+
   it("uses the stored update date as lastmod", async () => {
     const { html: xml } = await getPage("/sitemap-pages.xml");
     const dates = new Set([...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]));
