@@ -1,6 +1,7 @@
 {
     "id": "my-rpg",
     "slug": "my-rpg",
+    "updatedAt": "2026-12-12",
     "image": "/projects/my-rpg.svg",
     "link": "https://github.com/Vivelis/Epitech-project-RPG/blob/main/README.md",
     "en": {

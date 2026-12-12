@@ -9,6 +9,7 @@ export interface LocalizedProject {
 export interface Project {
   id: string;
   slug: string;
+  updatedAt: string;
   order?: number | null;
   image?: string | null;
   images?: string[] | null;

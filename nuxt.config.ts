@@ -21,7 +21,8 @@ export default defineNuxtConfig({
   modules: ["@nuxt/content", "@nuxtjs/i18n"],
   pages: true,
   routeRules: {
-    "/sitemap.xml": { earlyHints: false },
+    "/sitemap-pages.xml": { prerender: true },
+    "/sitemap.xml": { redirect: { to: "/sitemap-pages.xml", statusCode: 301 } },
     // Old French-prefixed URLs (strategy used to be prefix_and_default)
     "/fr": { redirect: { to: "/", statusCode: 301 } },
     "/fr/**": { redirect: { to: "/**", statusCode: 301 } },
@@ -58,7 +59,7 @@ export default defineNuxtConfig({
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
         { rel: "apple-touch-icon", href: "/favicon.svg" },
         { rel: "manifest", href: "/site.webmanifest" },
-        { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
+        { rel: "sitemap", type: "application/xml", href: "/sitemap-pages.xml" },
       ],
       script: [
         {

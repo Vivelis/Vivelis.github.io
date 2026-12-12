@@ -1,6 +1,7 @@
 {
     "id": "homelab",
     "slug": "homelab",
+    "updatedAt": "2026-12-12",
     "order": 4,
     "image": "/projects/homelab.svg",
     "link": "#homelab",

@@ -26,6 +26,7 @@ function isProject(value: unknown): value is Project {
     isRecord(value) &&
     typeof value.id === "string" &&
     typeof value.slug === "string" &&
+    typeof value.updatedAt === "string" &&
     typeof value.link === "string" &&
     isStringArray(value.stack) &&
     isLocalizedProject(value.en) &&

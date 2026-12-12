@@ -14,6 +14,7 @@ function buildProject(overrides: Partial<Project> = {}): Project {
   return {
     id: "projects/demo.json",
     slug: "demo",
+    updatedAt: "2026-01-01",
     link: "https://example.com",
     stack: [],
     en: localized,
