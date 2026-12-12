@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import { Analytics } from '@vercel/analytics/nuxt';
-import { SpeedInsights } from "@vercel/speed-insights/nuxt";
-
 const i18nHead = useLocaleHead({
   addSeoAttributes: true
 });
@@ -30,8 +27,6 @@ onMounted(() => {
       color="repeating-linear-gradient(to right, #94e2d5 0%, #cba6f7 50%, #89dceb 100%)"
       :height="3"
     />
-    <Analytics />
-    <SpeedInsights />
     <NuxtPage />
   </div>
 </template>

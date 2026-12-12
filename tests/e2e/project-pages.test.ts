@@ -32,7 +32,7 @@ describe.each(locales)("project pages ($code)", ({ code, prefix }) => {
 
     it("declares a self canonical and both language alternates", async () => {
       const { html } = await getPage(path);
-      expect(html).toMatch(new RegExp(`<link rel="canonical" href="[^"]+${path}">`));
+      expect(html).toMatch(new RegExp(`<link[^>]*rel="canonical"[^>]*href="[^"]+${path}"`));
       expect(html).toContain(`hreflang="fr"`);
       expect(html).toContain(`hreflang="en"`);
     });

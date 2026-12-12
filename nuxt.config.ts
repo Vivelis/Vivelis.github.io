@@ -21,7 +21,7 @@ if (!uptimeKumaUrl && !isPostInstall) {
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
   devtools: { enabled: true },
-  modules: ["@nuxt/content", "@nuxtjs/i18n"],
+  modules: ["@nuxt/content", "@nuxtjs/i18n", "@vercel/analytics/nuxt", "@vercel/speed-insights/nuxt"],
   pages: true,
   routeRules: {
     "/sitemap-pages.xml": { prerender: true },
