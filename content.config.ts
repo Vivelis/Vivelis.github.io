@@ -1,5 +1,6 @@
 import { defineCollection, defineContentConfig, z } from "@nuxt/content";
 import { isValidIsoDate } from "./utils/date";
+import { isHttpUrl } from "./utils/url";
 export default defineContentConfig({
   collections: {
     projects: defineCollection({
@@ -13,9 +14,9 @@ export default defineContentConfig({
         order: z.number().optional(),
         image: z.string().optional(),
         images: z.array(z.string()).optional(),
-        link: z.string().url(),
-        demo: z.string().url().optional(),
-        video: z.string().url().optional(),
+        link: z.string().refine((value) => isHttpUrl(value) || value.startsWith("#"), "link must be an http(s) URL or an #anchor"),
+        demo: z.string().refine(isHttpUrl, "demo must be an http(s) URL").optional(),
+        video: z.string().refine(isHttpUrl, "video must be an http(s) URL").optional(),
         uptimeStatus: z.boolean().optional(),
         stack: z.array(z.string()),
         en: z.object({

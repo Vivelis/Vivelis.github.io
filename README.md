@@ -51,6 +51,10 @@ npm test
 
 Set `E2E_SKIP_BUILD=1` to reuse the existing `.output` build.
 
+## Sitemap
+
+`/sitemap-pages.xml` is generated from `content/projects/*.json` and prerendered at build time, so a new project or a changed `updatedAt` only appears after a redeploy. `/sitemap.xml` redirects to it.
+
 ## Production
 
 Build the application for production:

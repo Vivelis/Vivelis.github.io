@@ -12,7 +12,8 @@ defineProps<{
         :src="image"
         :alt="`${projectTitle} - ${index + 1}`"
         loading="lazy"
-        class="w-full rounded-xl border border-default object-cover object-top"
+        decoding="async"
+        class="w-full aspect-[3/2] rounded-xl border border-default object-cover object-top"
       />
     </li>
   </ul>

@@ -1,15 +1,6 @@
-import type { Project, SiteLocale } from "../types/project";
+import type { Project } from "../types/project";
 
 const META_DESCRIPTION_MAX_LENGTH = 160;
-
-/**
- * Tells whether a string is one of the locales supported by the site.
- * @param value - Any string, typically the active i18n locale code.
- * @returns True when the value is "fr" or "en".
- */
-export function isSiteLocale(value: string): value is SiteLocale {
-  return value === "fr" || value === "en";
-}
 
 /**
  * Turns free text into a single-line meta description.

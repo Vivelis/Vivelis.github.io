@@ -15,7 +15,7 @@ const route = useRoute();
 const isNotFound = computed(() => props.error.statusCode === 404);
 const title = computed(() => t(isNotFound.value ? "error-page-title-404" : "error-page-title-generic"));
 const message = computed(() => t(isNotFound.value ? "error-page-message-404" : "error-page-message-generic"));
-const languageTag = computed(() => getLanguageTag(isSiteLocale(locale.value) ? locale.value : "fr"));
+const languageTag = computed(() => getLanguageTag(toSiteLocale(locale.value)));
 
 const quipNumber = useState("error-quip-number", () => Math.floor(Math.random() * QUIP_COUNT) + 1);
 const quip = computed(() => t(`error-page-quip-${quipNumber.value}`));

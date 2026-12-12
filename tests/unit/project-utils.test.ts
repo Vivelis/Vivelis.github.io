@@ -5,7 +5,6 @@ import {
   getScreenshots,
   getSocialImage,
   isExternalLink,
-  isSiteLocale,
   toMetaDescription,
 } from "../../utils/project";
 
@@ -22,19 +21,6 @@ function buildProject(overrides: Partial<Project> = {}): Project {
     ...overrides,
   };
 }
-
-describe("isSiteLocale", () => {
-  it("accepts the supported locales", () => {
-    expect(isSiteLocale("fr")).toBe(true);
-    expect(isSiteLocale("en")).toBe(true);
-  });
-
-  it("rejects anything else", () => {
-    expect(isSiteLocale("de")).toBe(false);
-    expect(isSiteLocale("")).toBe(false);
-    expect(isSiteLocale("fr-FR")).toBe(false);
-  });
-});
 
 describe("toMetaDescription", () => {
   it("collapses line breaks and repeated spaces", () => {

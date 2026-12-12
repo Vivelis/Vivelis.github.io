@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from "@tailwindcss/vite";
+import { DEFAULT_LOCALE, getLanguageTag, LOCALE_NAMES, SITE_LOCALES } from "./utils/locale";
 import { normalizeSiteUrl } from "./utils/normalize-site-url";
 import { buildPersonJsonLd, serializeJsonLd } from "./utils/structured-data";
 
@@ -79,11 +80,13 @@ export default defineNuxtConfig({
   },
   i18n: {
     baseUrl: siteUrl || undefined,
-    locales: [
-      { code: "fr", language: "fr-FR", name: "Français", file: "fr.json" },
-      { code: "en", language: "en-US", name: "English", file: "en.json" },
-    ],
-    defaultLocale: "fr",
+    locales: SITE_LOCALES.map((code) => ({
+      code,
+      language: getLanguageTag(code),
+      name: LOCALE_NAMES[code],
+      file: `${code}.json`,
+    })),
+    defaultLocale: DEFAULT_LOCALE,
     lazy: true,
     langDir: "locales/",
     // "/" = French (default), "/en" = English. No "/fr" duplicate of "/".

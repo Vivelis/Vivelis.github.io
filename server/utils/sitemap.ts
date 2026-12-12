@@ -1,12 +1,10 @@
 import type { SiteLocale } from "../../types/project";
+import { DEFAULT_LOCALE, SITE_LOCALES } from "../../utils/locale";
 
 export interface SitemapPage {
   path: string;
   lastmod?: string;
 }
-
-const DEFAULT_LOCALE: SiteLocale = "fr";
-const SITEMAP_LOCALES: readonly SiteLocale[] = ["fr", "en"];
 
 /**
  * Builds the URL path of a page in a given locale (the default locale has no prefix).
@@ -49,7 +47,7 @@ function buildAlternateLink(hreflang: string, href: string): string {
 
 function buildUrlEntry(siteUrl: string, page: SitemapPage, locale: SiteLocale): string {
   const alternates = [
-    ...SITEMAP_LOCALES.map((alternate) =>
+    ...SITE_LOCALES.map((alternate) =>
       buildAlternateLink(alternate, siteUrl + localizedPath(page.path, alternate)),
     ),
     buildAlternateLink("x-default", siteUrl + localizedPath(page.path, DEFAULT_LOCALE)),
@@ -71,7 +69,7 @@ function buildUrlEntry(siteUrl: string, page: SitemapPage, locale: SiteLocale): 
  */
 export function buildSitemapXml(siteUrl: string, pages: readonly SitemapPage[]): string {
   const entries = pages.flatMap((page) =>
-    SITEMAP_LOCALES.map((locale) => buildUrlEntry(siteUrl, page, locale)),
+    SITE_LOCALES.map((locale) => buildUrlEntry(siteUrl, page, locale)),
   );
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',

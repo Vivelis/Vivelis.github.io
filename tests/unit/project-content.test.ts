@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { basename, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isValidIsoDate } from "../../utils/date";
+import { isHttpUrl } from "../../utils/url";
 import { readProjectFiles } from "../support/projects";
 
 const publicDirectory = join(import.meta.dirname, "../../public");
@@ -26,6 +27,13 @@ describe("project content files", () => {
     it.each(["en", "fr"] as const)("has a full %s description", (locale) => {
       expect(project[locale].longDescription.length).toBeGreaterThan(0);
       expect(project[locale].longDescription.every((paragraph) => paragraph.trim().length > 0)).toBe(true);
+    });
+
+    it("only links to http(s) URLs or in-page anchors", () => {
+      expect(isHttpUrl(project.link) || project.link.startsWith("#")).toBe(true);
+      for (const optionalLink of [project.demo, project.video]) {
+        expect(optionalLink == null || isHttpUrl(optionalLink)).toBe(true);
+      }
     });
 
     it("has a real update date", () => {

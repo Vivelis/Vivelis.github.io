@@ -27,7 +27,7 @@ watch(status, (value) => {
   }
 });
 
-const currentLocale = computed(() => (isSiteLocale(locale.value) ? locale.value : "fr"));
+const currentLocale = computed(() => toSiteLocale(locale.value));
 const content = computed(() => project.value?.[currentLocale.value]);
 const pageTitle = computed(() => `${content.value?.title ?? ""} | Macéo Jalbert`);
 const metaDescription = computed(() => toMetaDescription(content.value?.description ?? ""));
@@ -36,6 +36,8 @@ const socialImage = computed(() => {
   const path = project.value ? getSocialImage(project.value) : undefined;
   return path ? `${siteUrl}${path}` : undefined;
 });
+
+const socialImageAlt = computed(() => (socialImage.value ? content.value?.title : undefined));
 
 const projectJsonLd = computed(() =>
   project.value
@@ -60,9 +62,11 @@ useSeoMeta({
   ogTitle: pageTitle,
   ogDescription: metaDescription,
   ogImage: socialImage,
+  ogImageAlt: socialImageAlt,
   twitterTitle: pageTitle,
   twitterDescription: metaDescription,
   twitterImage: socialImage,
+  twitterImageAlt: socialImageAlt,
 });
 </script>
 
@@ -99,7 +103,7 @@ useSeoMeta({
           v-if="project.image"
           :src="project.image"
           :alt="content.title"
-          class="w-full rounded-xl border border-default object-cover object-top"
+          class="w-full aspect-[4/3] rounded-xl border border-default object-cover object-top"
         />
       </header>
 
